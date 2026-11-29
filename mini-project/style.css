@@ -75,3 +75,26 @@ button:hover { background-color: #be123c; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .board.hard { grid-template-columns: repeat(5, 1fr); gap: 8px; }
 
+/* 3D card flip setup */
+.card { aspect-ratio: 1 / 1; perspective: 600px; cursor: pointer; }
+.card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.4s; }
+.card.flipped .card-inner, .card.matched .card-inner { transform: rotateY(180deg); }
+
+.card-back, .card-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  font-size: 26px;
+  user-select: none;
+}
+
+.card-back { background: linear-gradient(145deg, #f43f5e, #be123c); color: #ffffff; font-weight: bold; border: 2px solid #fda4af; }
+.card-front { background-color: #fffafa; border: 2px solid #fecdd3; transform: rotateY(180deg); }
+.card.matched .card-front { background-color: #ecfdf5; border-color: #10b981; }
+
+.message { margin-top: 16px; font-size: 16px; font-weight: bold; color: #be123c; min-height: 22px; }
+.next-btn { margin-top: 10px; background-color: #9f1239; }
