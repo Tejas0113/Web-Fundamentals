@@ -1,0 +1,77 @@
+/* Basic page reset and classy soft blush-white background */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #fff5f5, #ffe4e6);
+  color: #1f2937;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 15px;
+}
+
+/* Crisp white main card with classy red-tinted shadow */
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid #fecdd3;
+  box-shadow: 0 14px 32px rgba(190, 18, 60, 0.12);
+  text-align: center;
+}
+
+h1 { font-size: 26px; color: #9f1239; margin-bottom: 14px; }
+
+/* Easy / Hard round selector buttons */
+.modes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.mode-btn {
+  background-color: #fff1f2;
+  color: #9f1239;
+  border: 1px solid #fecdd3;
+}
+
+.mode-btn.active { background-color: #be123c; color: #ffffff; border-color: #be123c; }
+
+/* Stats bar and vibrant red buttons */
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff1f2;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+button {
+  padding: 8px 14px;
+  background-color: #e11d48;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background-color: #be123c; }
+
+/* Easy 4x4 grid and Hard 5x4 grid */
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.board.hard { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
