@@ -56,3 +56,47 @@ function startGame() {
   });
 }
 
+// 4. Flips a card and starts the timer on the first click
+function flipCard() {
+  if (lockBoard || this === firstCard || this.classList.contains("matched")) return;
+  if (!timer) timer = setInterval(function () { timeText.textContent = ++seconds; }, 1000);
+
+  this.classList.add("flipped");
+  if (!firstCard) { firstCard = this; return; }
+
+  secondCard = this;
+  movesText.textContent = ++moves;
+  checkMatch();
+}
+
+// 5. Checks if the two flipped cards match and shows win alert
+function checkMatch() {
+  if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+    firstCard.classList.add("matched");
+    secondCard.classList.add("matched");
+    firstCard = null; secondCard = null;
+    matches++;
+
+    if (matches === activeIcons.length) {
+      clearInterval(timer);
+      const winText = "You won Round " + round + " in " + moves + " moves and " + seconds + " seconds!";
+      messageText.textContent = round === 1 ? winText + " Ready for the tough round?" : winText + " Mastered Hard Mode!";
+      nextBtn.hidden = round !== 1; // Offers button to move to Round 2 without auto-starting it
+      setTimeout(function () { alert("🎉 " + winText); }, 250);
+    }
+  } else {
+    lockBoard = true;
+    mismatchTimer = setTimeout(function () {
+      firstCard.classList.remove("flipped");
+      secondCard.classList.remove("flipped");
+      firstCard = null; secondCard = null; lockBoard = false;
+    }, 700);
+  }
+}
+
+// 6. Button events and initial game start
+easyBtn.addEventListener("click", function () { round = 1; startGame(); });
+hardBtn.addEventListener("click", function () { round = 2; startGame(); });
+nextBtn.addEventListener("click", function () { round = 2; startGame(); });
+restartBtn.addEventListener("click", startGame);
+startGame();
