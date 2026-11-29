@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Main HTML page for the 2-Round Memory Card Game -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Card Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Centered white card holding the whole game -->
+  <div class="container">
+    <h1>Memory Card Game</h1>
+
+    <!-- 2 Round buttons: Easy (Round 1) and Hard (Round 2) -->
+    <div class="modes">
+      <button id="easy-btn" class="mode-btn active" type="button">Round 1: Easy (4×4)</button>
+      <button id="hard-btn" class="mode-btn" type="button">Round 2: Hard (5×4)</button>
+    </div>
+
+    <!-- Top info bar showing Moves, Time, and Restart button -->
+    <div class="info">
+      <span>Moves: <strong id="moves">0</strong></span>
+      <span>Time: <strong id="time">0</strong>s</span>
+      <button id="restart" type="button">Restart</button>
+    </div>
+
+    <!-- Card grid filled by JavaScript -->
+    <div id="board" class="board"></div>
+
+    <!-- Win message and button pointing toward the tough round -->
+    <p id="message" class="message"></p>
+    <button id="next-btn" class="next-btn" type="button" hidden>Move to Tough Round →</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
