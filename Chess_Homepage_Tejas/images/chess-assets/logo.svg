@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CheckMate Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#7f1027" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bg)" stroke="#ff4d6d" stroke-width="2" />
+  <circle cx="32" cy="21" r="7.5" fill="#ffffff" />
+  <path d="M23 30c0-2 2-3 9-3s9 1 9 3c0 2-2.5 3-4.5 3.5l4.5 11.5H23l4.5-11.5C25.5 33 23 32 23 30z" fill="#ffffff" />
+  <rect x="19" y="46" width="26" height="5" rx="2.5" fill="#ffffff" />
+</svg>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess.Home - Play Chess Online</title>
+  <link rel="icon" type="image/svg+xml" href="images/chess-assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- 1. Navigation Sidebar -->
+    <header class="sidebar" id="sidebar">
+      <div class="top-row">
+        <a href="#home" class="logo">
+          <img src="images/chess-assets/logo.svg" alt="Chess Logo" width="26" height="26">
+          <span>Chess<b class="red">.</b>Home</span>
+        </a>
+        <button type="button" class="menu-btn" id="menuBtn">☰</button>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active">♟ Play</a>
+        <a href="#board-box" class="nav-link">⊞ Chessboard</a>
+        <a href="#features" class="nav-link">🧩 Features</a>
+        <a href="#footer" class="nav-link">🌐 Links</a>
+      </nav>
+
+      <button type="button" class="btn-red" id="signupBtn">Sign Up</button>
+      <button type="button" class="btn-white" id="loginBtn">Log In</button>
+
+      <p class="user-box">
+        Player: <strong id="userName">Guest</strong>
+      </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main" id="home">
+
+      <!-- 2. Hero Section -->
+      <section class="hero">
+        <h1>Play Chess Online.<br>Simple &amp; Fast.</h1>
+        <p class="tagline">
+          Pick a time limit, click pieces to play on the board, and explore chess modes.
+        </p>
+        <div class="time-row">
+          <button type="button" class="time-btn" onclick="setTime(1, this)">1 min</button>
+          <button type="button" class="time-btn" onclick="setTime(5, this)">5 min</button>
+          <button type="button" class="time-btn active" onclick="setTime(10, this)">10 min</button>
+        </div>
+        <button type="button" class="btn-red" id="playNowBtn">Play Now</button>
+      </section>
+
+      <!-- 3. Chessboard & Game Preview Section -->
+      <section class="board-section" id="board-box">
+        <div class="board-card">
+          <div class="bar">
+            <span>♚ Opponent_Bot</span>
+            <span class="timer" id="timer">10:00</span>
+          </div>
+
+          <div class="chessboard" id="chessboard"></div>
+
+          <div class="bar">
+            <span id="bottomPlayer">♔ Guest</span>
+            <span id="moveCount">Moves: 0</span>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h2>Game Preview</h2>
+          <p class="status" id="statusText">
+            White turn: click any piece to select.
+          </p>
+          <button type="button" class="btn-dark" id="resetBtn">Reset Board</button>
+        </div>
+      </section>
+
+      <!-- 4. Features Section -->
+      <section class="features" id="features">
+        <article class="card">
+          <h3>♟ Play Online</h3>
+          <p>Start a quick 1, 5, or 10 minute chess game.</p>
+          <button type="button" class="btn-dark" onclick="alert('Starting quick match!')">
+            Play Match
+          </button>
+        </article>
+
+        <article class="card">
+          <h3>🧩 Puzzles</h3>
+          <p>Practice tactics and find checkmates faster.</p>
+          <button type="button" class="btn-dark" onclick="alert('Daily Puzzle: Spot the checkmate!')">
+            Try Puzzle
+          </button>
+        </article>
+
+        <article class="card">
+          <h3>📘 Lessons</h3>
+          <p>Learn opening rules like controlling the center.</p>
+          <button type="button" class="btn-dark" onclick="alert('Tip: Control center squares e4 and d4!')">
+            View Tip
+          </button>
+        </article>
+
+        <article class="card">
+          <h3>🏆 Tournaments</h3>
+          <p>Join friendly weekend chess events online.</p>
+          <button type="button" class="btn-dark" onclick="alert('Weekend Tournament opens Saturday!')">
+            Join Event
+          </button>
+        </article>
+      </section>
+
+      <!-- 5. Call-to-Action Section -->
+      <section class="cta">
+        <div>
+          <h2>Ready to Make Your First Move?</h2>
+          <p>Create your free account and start playing chess today.</p>
+        </div>
+        <button type="button" class="btn-red" id="ctaBtn">Sign Up Free</button>
+      </section>
+
+      <!-- 6. Footer with Official Links -->
+      <footer class="footer" id="footer">
+        <span>© 2026 Chess.Home • Made by Tejas</span>
+        <div class="links">
+          <a href="https://www.chess.com" target="_blank" rel="noopener noreferrer">
+            ♟ Chess.com
+          </a>
+          <a href="https://x.com/chesscom" target="_blank" rel="noopener noreferrer">
+            𝕏 Twitter
+          </a>
+          <a href="https://www.youtube.com/@chess" target="_blank" rel="noopener noreferrer">
+            ▶ YouTube
+          </a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
